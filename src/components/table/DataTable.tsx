@@ -86,10 +86,10 @@ export function DataTable<TData, TValue>({
       </div>
         )}
       <UpdatedAt data={data} />
-      <span className="text-sm text-red-500 p-4 font-bold">
-      Horário de Atendimento 08:00 às 14:00 horas, de segunda-feira a sexta-feira.
+      <span className="text-sm text-gray-900 p-4 font-bold ">
+      Horário de Atendimento do SINE: 08:00 às 14:00 horas, de segunda-feira a sexta-feira.
       </span>
-      <div className="rounded-md border">
+      <div className="rounded-md border mt-2">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
