@@ -107,7 +107,7 @@ export default function TablePage() {
         }
       } catch (error) {
         toast.error("Erro ao buscar dados")
-        setError("Erro ao buscar dados")
+        setError(`Erro ao buscar dados: ${error}`)
       } finally {
         setInitialLoading(false)
         setSearching(false)

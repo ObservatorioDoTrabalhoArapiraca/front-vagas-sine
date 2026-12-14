@@ -3,7 +3,7 @@ import type { QueryParams, Vaga } from "@/types";
 
 export const getVagas = async ({ descricao, escolaridade, experiencia, genero, observacao, data_coleta }: QueryParams): Promise<Vaga[]> => {
   
-  try {
+ 
     const response = await api.get<Vaga[]>(`/api/vagas/`, {
       params: {
         ...(descricao && { descricao }),
@@ -23,7 +23,5 @@ export const getVagas = async ({ descricao, escolaridade, experiencia, genero, o
   
   const vagasOrdenadas = ordenarPorDescricao(response.data);
     return vagasOrdenadas; 
-  } catch (error) {
-    throw error;
-  }
+ 
 };

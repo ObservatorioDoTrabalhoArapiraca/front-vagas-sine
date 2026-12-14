@@ -1,5 +1,6 @@
+import type { Vaga } from "@/types";
 
-export default function UpdatedAt({data}: any) {
+export default function UpdatedAt({data}: {data: Vaga[]}) {
   return (
     <div className="font-semibold flex flex-col">
       <div className="">
