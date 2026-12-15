@@ -1,12 +1,19 @@
-import type { Vaga } from "@/types";
-
-export default function UpdatedAt({data}: {data: Vaga[]}) {
+interface UpdatedAtProps {
+  updatedAt?: string | Date
+}
+export default function UpdatedAt({ updatedAt }: UpdatedAtProps) {
   return (
     <div className="font-semibold flex flex-col">
       <div className="">
         Atualizado em:{" "}
-        {data.length > 0
-          ? new Date(data[0].data_exp).toLocaleDateString("pt-BR") + " às " + new Date(data[0].data_exp).toLocaleTimeString("pt-BR", {hour: '2-digit', minute: '2-digit'}) + "*"
+        {updatedAt
+          ? new Date(updatedAt).toLocaleDateString("pt-BR") +
+            " às " +
+            new Date(updatedAt).toLocaleTimeString("pt-BR", {
+              hour: "2-digit",
+              minute: "2-digit"
+            }) +
+            "*"
           : ""}
       </div>
       <span className="text-red-600 text-md font-semibold transition-colors py-4">
@@ -20,7 +27,8 @@ export default function UpdatedAt({data}: {data: Vaga[]}) {
           className="text-blue-600 hover:text-blue-800 transition-colors underline"
         >
           lista de vagas em PDF
-        </a>.
+        </a>
+        .
       </span>
     </div>
   )

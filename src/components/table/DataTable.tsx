@@ -27,6 +27,7 @@ interface DataTableProps<TData, TValue> {
   data: TData[]
   filters: TableFiltersProps
   searchColumn?: string
+  lastUpdatedAt?: string | Date | null
   searchPlaceholder?: string
   paginationState?: PaginationState
   setPaginationState?: Dispatch<SetStateAction<PaginationState>>
@@ -40,6 +41,7 @@ export function DataTable<TData, TValue>({
   filters,
   searchColumn,
   searchPlaceholder = "Buscar...",
+  lastUpdatedAt,
 }: DataTableProps<TData, TValue>) {
 
   
@@ -87,7 +89,7 @@ export function DataTable<TData, TValue>({
           />
         </div>
       )}
-      <UpdatedAt data={data} />
+      <UpdatedAt updatedAt={lastUpdatedAt ?? undefined} />
       <span className="text-sm text-gray-900 p-4 font-bold ">
         Horário de Atendimento do SINE: 08:00 às 14:00 horas, de segunda-feira a
         sexta-feira.

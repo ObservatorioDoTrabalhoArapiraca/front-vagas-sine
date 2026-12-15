@@ -135,6 +135,7 @@ export default function TablePage() {
       <DataTable<Vaga, Vaga>
         data={dados || []}
         columns={columns}
+        lastUpdatedAt={dados ? dados[0]?.data_exp : "Data não disponível"}
         filters={{
           escolaridade,
           genero,
