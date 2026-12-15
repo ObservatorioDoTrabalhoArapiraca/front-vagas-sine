@@ -1,16 +1,15 @@
-
 import { TableSkeleton } from "../components/table/TableSkeleton"
 import { Spinner } from "../components/ui/spinner"
 
 import { getVagas } from "../core/services/index"
 
+import Header from "@/components/Header"
 import { DataTable } from "@/components/table/DataTable"
 import { columns } from "@/components/table/columns"
 import { useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import { toast } from "sonner"
 import type { Vaga } from "../types"
-import Header from "@/components/Header"
 
 export default function TablePage() {
   const [dados, setDados] = useState<Vaga[] | null>(null)
@@ -18,17 +17,20 @@ export default function TablePage() {
   const [initialLoading, setInitialLoading] = useState<boolean>(true)
   const [searching, setSearching] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
-  
-  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [searchParams, setSearchParams] = useSearchParams()
 
   const parseParam = (key: string): string => searchParams.get(key) || ""
   const [descricao, setDescricao] = useState<string>(parseParam("descricao"))
-  const [escolaridade, setEscolaridade] = useState<string>(parseParam("escolaridade"))
+  const [escolaridade, setEscolaridade] = useState<string>(
+    parseParam("escolaridade")
+  )
   const [genero, setGenero] = useState<string>(parseParam("genero"))
   const [observacao, setObservacao] = useState<string>(parseParam("observacao"))
   const [count, setCount] = useState<number>(0)
-  
-  const [debouncedDescricao, setDebouncedDescricao] = useState<string>(descricao)
+
+  const [debouncedDescricao, setDebouncedDescricao] =
+    useState<string>(descricao)
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -37,18 +39,19 @@ export default function TablePage() {
 
     return () => clearTimeout(handler)
   }, [descricao])
-  
+
   const atualizarParams = (novosValores: Record<string, string>) => {
     const novosParams = {
       descricao,
       escolaridade,
       genero,
       observacao,
-      ...novosValores,
+      ...novosValores
     }
-    
-    Object.keys(novosParams).forEach(key => {
-      if (!novosParams[key as keyof typeof novosParams]) delete novosParams[key as keyof typeof novosParams]
+
+    Object.keys(novosParams).forEach((key) => {
+      if (!novosParams[key as keyof typeof novosParams])
+        delete novosParams[key as keyof typeof novosParams]
     })
 
     setSearchParams(novosParams)
@@ -89,31 +92,41 @@ export default function TablePage() {
       observacao: ""
     })
   }
-  
+
   useEffect(() => {
-    setSearching(true)
-    setError(null)
+    let cancelled = false
     const fetchData = async () => {
+      if (cancelled) return
+      setSearching(true)
+      setError(null)
       try {
         const response = await getVagas({
           ...(debouncedDescricao && { descricao: debouncedDescricao }),
           ...(escolaridade !== null && { escolaridade }),
           ...(genero !== null && { genero }),
-          ...(observacao !== null && { observacao }),
+          ...(observacao !== null && { observacao })
         })
+        if (cancelled) return
+
         if (response) {
-          setDados(response);
-          setCount(response.length);
+          setDados(response)
+          setCount(response.length)
         }
       } catch (error) {
+        if (cancelled) return
         toast.error("Erro ao buscar dados")
         setError(`Erro ao buscar dados: ${error}`)
       } finally {
-        setInitialLoading(false)
-        setSearching(false)
+        if (!cancelled) {
+          setInitialLoading(false)
+          setSearching(false)
+        }
       }
     }
     fetchData()
+    return () => {
+      cancelled = true
+    }
   }, [debouncedDescricao, escolaridade, genero, observacao])
 
   if (initialLoading) {
