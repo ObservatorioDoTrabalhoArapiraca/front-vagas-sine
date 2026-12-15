@@ -65,7 +65,7 @@ export default function TableFilters({
             <Label htmlFor="escolaridade">Escolaridade</Label>
             <Select 
               value={escolaridade?.toString() ?? ""} 
-              onValueChange={(value) => onEscolaridadeChange(value)}
+              onValueChange={(value: string) => onEscolaridadeChange(value)}
             >
               <SelectTrigger className="w-[180px]" id="mes">
                 <SelectValue placeholder="Selecione a escolaridade" />
@@ -83,7 +83,7 @@ export default function TableFilters({
             <Label htmlFor="genero">Gênero</Label>
             <Select 
               value={genero?.toString() ?? ""} 
-              onValueChange={(value) => onGeneroChange(value)}
+              onValueChange={(value: string) => onGeneroChange(value)}
             >
               <SelectTrigger className="w-[180px]" id="mes">
                 <SelectValue placeholder="Selecione o gênero" />
