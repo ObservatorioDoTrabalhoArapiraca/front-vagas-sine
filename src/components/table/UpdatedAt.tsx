@@ -20,14 +20,15 @@ export default function UpdatedAt({ updatedAt }: UpdatedAtProps) {
         *O painel é atualizado diariamente conforme a data indicada. Se uma vaga
         exibir uma data anterior, ela pode estar vencida. Para confirmar a
         disponibilidade ou tirar dúvidas, fale com o SINE pelo atendimento da
-        CIDA ou consulte a lista oficial na{" "}
+        CIDA
+        {/* ou consulte a lista oficial na{" "}
         <a
           href="https://web.arapiraca.al.gov.br/tipo-de-arquivo/vagas-do-sine/"
           target="_blank"
           className="text-blue-600 hover:text-blue-800 transition-colors underline"
         >
           lista de vagas em PDF
-        </a>
+        </a> */}
         .
       </span>
     </div>
